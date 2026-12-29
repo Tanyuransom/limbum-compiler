@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS4110 Bidirectional Limbum (Wimbum) ⇄ English Mini-Compiler Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="badge-code">CS4110 · ISO 639-3: lmp</div>
+      <div>
+        <h1>Bidirectional Limbum (Wimbum) ⇄ English Mini-Compiler</h1>
+        <p>Automata · UTF-8 NFC DFA Lexer · Table-Driven LL(1) &amp; SLR(1) · Attribute Grammar · Two-Way Limbum ⇄ English &amp; French</p>
+      </div>
+    </div>
+    <div class="top-stats">
+      <span class="pill ok" id="pill-lexicon">165 Lexicon Words</span>
+      <span class="pill ok" id="pill-ll1">LL(1): 0 Conflicts</span>
+      <span class="pill ok" id="pill-slr1">SLR(1): 0 Conflicts</span>
+    </div>
+  </header>
+
+  <nav class="main-tabs" role="tablist">
+    <button class="tab-btn active" data-tab="tab-compiler">1. Live Bidirectional Compiler (Limbum ⇄ English)</button>
+    <button class="tab-btn" data-tab="tab-automata">2. Automata (NFA → DFA → Min-DFA)</button>
+    <button class="tab-btn" data-tab="tab-grammar">3. CFG, FIRST/FOLLOW, LL(1) &amp; SLR(1)</button>
+    <button class="tab-btn" data-tab="tab-corpus">4. 50-Sentence Corpus &amp; 165-Word Lexicon</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: LIVE BIDIRECTIONAL COMPILER & ANNOTATED PARSE TREE -->
+    <section id="tab-compiler" class="tab-panel active">
+      <!-- DIRECTION SWITCHER BAR -->
+      <div class="direction-bar">
+        <div class="dir-pills">
+          <button type="button" id="btn-mode-lmp" class="dir-btn active">
+            Limbum (<code>lmp</code>) &rarr; English
+          </button>
+          <button type="button" id="btn-swap-dir" class="swap-btn" title="Swap Input &amp; Output Direction">
+            &#8644; Swap Input / Output
+          </button>
+          <button type="button" id="btn-mode-en" class="dir-btn">
+            English &rarr; Limbum (<code>lmp</code>)
+          </button>
+        </div>
+        <div class="dir-hint" id="dir-status-hint">
+          Active Source: <strong>Limbum (lmp)</strong> &mdash; type in <em>either</em> the Limbum box or the English box below to compile into the other!
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- PANEL A: LIMBUM BOX (EDITABLE SOURCE OR COMPILED TARGET) -->
+        <div class="card lang-card active-source" id="card-limbum">
+          <div class="card-header">
+            <div>
+              <span class="role-tag source-tag" id="tag-limbum-role">ACTIVE INPUT</span>
+              <h2>Limbum (Nshū Lìmbùm · GACL Unicode NFC)</h2>
+            </div>
+            <div class="row-actions">
+              <button id="btn-compile-lmp" class="btn-primary">Compile Limbum &rarr;</button>
+              <button id="btn-clear-lmp" class="btn-ghost">Clear</button>
+            </div>
+          </div>
+
+          <div class="keyboard-bar" aria-label="Cameroon GACL &amp; Tone Keyboard">
+            <span class="kb-label">GACL &amp; Tones:</span>
+            <button type="button" class="kb-key" data-ch="ɛ">ɛ</button>
+            <button type="button" class="kb-key" data-ch="ɔ">ɔ</button>
+            <button type="button" class="kb-key" data-ch="ŋ">ŋ</button>
+            <button type="button" class="kb-key" data-ch="ə">ə</button>
+            <button type="button" class="kb-key" data-ch="ʉ">ʉ</button>
+            <button type="button" class="kb-key" data-ch="ʔ">ʔ</button>
+            <span class="kb-sep">|</span>
+            <button type="button" class="kb-key" data-ch="á">á</button>
+            <button type="button" class="kb-key" data-ch="à">à</button>
+            <button type="button" class="kb-key" data-ch="ā">ā</button>
+            <button type="button" class="kb-key" data-ch="í">í</button>
+            <button type="button" class="kb-key" data-ch="ì">ì</button>
+            <button type="button" class="kb-key" data-ch="ī">ī</button>
+            <button type="button" class="kb-key" data-ch="ú">ú</button>
+            <button type="button" class="kb-key" data-ch="ū">ū</button>
+            <button type="button" class="kb-key" data-ch="ō">ō</button>
+            <button type="button" class="kb-key" data-ch="ē">ē</button>
+            <button type="button" class="kb-key" data-ch="â">â</button>
+            <button type="button" class="kb-key" data-ch="ǎ">ǎ</button>
+            <span class="kb-sep">|</span>
+            <button type="button" class="kb-key tone-comb" data-ch="&#x0301;" title="Combining High Tone (´)">◌́ H</button>
+            <button type="button" class="kb-key tone-comb" data-ch="&#x0304;" title="Combining Mid Tone (¯)">◌̄ M</button>
+            <button type="button" class="kb-key tone-comb" data-ch="&#x0300;" title="Combining Low Tone (`)">◌̀ L</button>
+          </div>
+
+          <textarea id="limbum-input" class="lang-textarea" rows="3" spellcheck="false" placeholder="Type a Limbum word, phrase, or sentence here...">Njiŋwɛ̀ fɔ̀ à mú yɛ̄ bōō mbɔ̀ŋ baa fɔ̀ njinkɔ̀r.</textarea>
+
+          <div id="roundtrip-bar" class="roundtrip-bar hidden">
+            <span id="roundtrip-badge" class="rt-ok">&#10003; Round-Trip Verified by Limbum LL(1) Compiler</span>
+            <button type="button" id="btn-verify-in-ll1" class="btn-sm">Inspect This Limbum in LL(1) Mode &rarr;</button>
+          </div>
+        </div>
+
+        <!-- PANEL B: ENGLISH BOX (EDITABLE SOURCE OR COMPILED TARGET!) -->
+        <div class="card lang-card" id="card-english">
+          <div class="card-header">
+            <div>
+              <span class="role-tag target-tag" id="tag-english-role">COMPILED OUTPUT (CLICK TO TYPE ENGLISH)</span>
+              <h2>English (Type Here to Compile English &rarr; Limbum!)</h2>
+            </div>
+            <div class="row-actions">
+              <button id="btn-compile-en" class="btn-primary">&larr; Compile English</button>
+              <button id="btn-clear-en" class="btn-ghost">Clear</button>
+            </div>
+          </div>
+
+          <textarea id="english-input" class="lang-textarea" rows="3" spellcheck="false" placeholder="Examiner can also type any English phrase or sentence here (e.g. 'The woman bought three goats at the market.') to compile directly into Limbum!">The woman saw the two good children yesterday.</textarea>
+
+          <div class="fr-bar">
+            <span class="trans-label">French Translation (Français):</span>
+            <span class="fr-text" id="out-french">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VERDICT, SAMPLE CHIPS & INTERLINEAR GLOSS -->
+      <div class="card mt-12">
+        <div class="card-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2>Compilation Verdict, Gloss &amp; Sample Phrases</h2>
+            <span class="dir-mode-chip" id="active-mode-badge">Mode: Limbum &rarr; English</span>
+          </div>
+          <span class="timing-badge" id="compile-latency">0.00 ms</span>
+        </div>
+
+        <div id="verdict-banner" class="verdict-banner accepted">
+          <strong id="verdict-title">ACCEPTED</strong>
+          <span id="verdict-sub">All Lexical, LL(1) Syntactic, and Attribute-Grammar Semantic checks passed.</span>
+        </div>
+
+        <div id="diagnostics-box" class="diagnostics-box hidden"></div>
+
+        <div id="rules-box" class="rules-box hidden"></div>
+
+        <div id="gloss-wrapper" class="gloss-section">
+          <span class="trans-label">Word-by-Word Interlinear Gloss (Leipzig Morpheme Alignment)</span>
+          <div id="gloss-ribbon" class="gloss-ribbon"></div>
+        </div>
+
+        <div class="sample-section mt-12">
+          <div class="sample-filters" id="sample-cat-bar">
+            <button class="chip-cat active" data-group="valid_core">Valid Statements</button>
+            <button class="chip-cat" data-group="valid_neg_q">Negations &amp; Questions</button>
+            <button class="chip-cat" data-group="valid_conj">Conjunctions &amp; Classes</button>
+            <button class="chip-cat" data-group="en_teacher">Teacher English &rarr; Limbum Phrases</button>
+            <button class="chip-cat err" data-group="err_lex">Lexical Errors</button>
+            <button class="chip-cat err" data-group="err_syn">Syntax Errors</button>
+            <button class="chip-cat err" data-group="err_sem">Semantic Errors</button>
+          </div>
+          <div class="sample-chips" id="sample-chips"></div>
+        </div>
+      </div>
+
+      <!-- 4-PHASE COMPILER INSPECTOR -->
+      <div class="card mt-16">
+        <div class="sub-tabs">
+          <button class="sub-btn active" data-sub="sub-tree">Annotated Parse Tree (SVG)</button>
+          <button class="sub-btn" data-sub="sub-tokens">Token &amp; Symbol Table</button>
+          <button class="sub-btn" data-sub="sub-ll1-trace">Derivation / Rules &amp; LL(1) Stack Trace</button>
+          <button class="sub-btn" data-sub="sub-ast">AST Intermediate Representation</button>
+        </div>
+
+        <div id="sub-tree" class="sub-panel active">
+          <div class="svg-toolbar">
+            <span>Synthesized (`syn.*`) &amp; Inherited (`inh.*`) Attributes · Red nodes highlight exact semantic/syntax violation locus</span>
+            <div>
+              <button class="btn-sm" id="btn-export-svg">Download SVG</button>
+            </div>
+          </div>
+          <div id="tree-svg-container" class="svg-viewport"></div>
+        </div>
+
+        <div id="sub-tokens" class="sub-panel">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Line:Col</th>
+                  <th>Lexeme</th>
+                  <th>Token Class</th>
+                  <th>Category</th>
+                  <th>Gloss / Target</th>
+                  <th>Tone?</th>
+                  <th>Attributes</th>
+                </tr>
+              </thead>
+              <tbody id="token-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="sub-ll1-trace" class="sub-panel">
+          <div class="two-col">
+            <div>
+              <h3>Leftmost Derivation / Applied Transformations</h3>
+              <ol id="derivation-list" class="code-list"></ol>
+            </div>
+            <div>
+              <h3>Table-Driven LL(1) Stack &amp; Panic-Mode Trace</h3>
+              <div class="table-wrap max-h-360">
+                <table class="data-table compact">
+                  <thead>
+                    <tr><th>#</th><th>Parse Stack</th><th>Lookahead</th><th>Action / Recovery</th></tr>
+                  </thead>
+                  <tbody id="stack-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sub-ast" class="sub-panel">
+          <pre id="ast-json" class="code-pre"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AUTOMATA STUDIO -->
+    <section id="tab-automata" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Part 2: Thompson's NFA → Subset-Construction DFA → Hopcroft Minimised DFA</h2>
+          <div id="automata-selector" class="row-actions"></div>
+        </div>
+        <div id="automata-detail"></div>
+      </div>
+
+      <div class="card mt-16">
+        <h2>Part 2.iii: Pumping Lemma Proof of Non-Regularity (Limbum Centre-Embedded Relative Clauses)</h2>
+        <div id="pumping-lemma-box" class="prose-box"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GRAMMAR, LL(1) & SLR(1) -->
+    <section id="tab-grammar" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <h2>Part 4.i–iii: Limbum LL(1) Context-Free Grammar &amp; FIRST / FOLLOW Sets</h2>
+          <div class="table-wrap max-h-420">
+            <table class="data-table compact">
+              <thead>
+                <tr><th>Non-Terminal</th><th>FIRST(A)</th><th>FOLLOW(A)</th></tr>
+              </thead>
+              <tbody id="first-follow-tbody"></tbody>
+            </table>
+          </div>
+          <h3 class="mt-16">65 Conflict-Free LL(1) Productions</h3>
+          <ol id="bnf-list" class="code-list max-h-300"></ol>
+        </div>
+
+        <div class="card">
+          <h2>Part 4.iv: 10-Production Noun-Phrase LR(0) Items &amp; SLR(1) Table</h2>
+          <div class="slr-tester">
+            <input id="slr-input" type="text" value="bōō yàà mbɔ̀ŋ baa fɔ̀" placeholder="Enter Limbum Noun Phrase, e.g. bōō yàà mbɔ̀ŋ baa fɔ̀" />
+            <button id="btn-slr-run" class="btn-primary">Trace SLR(1) NP</button>
+          </div>
+          <div id="slr-trace-box" class="mt-12"></div>
+          <h3 class="mt-16">Canonical LR(0) States &amp; SLR(1) ACTION / GOTO Table</h3>
+          <div class="table-wrap max-h-360">
+            <table class="data-table compact" id="slr-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 50-SENTENCE CORPUS & 165-WORD LEXICON -->
+    <section id="tab-corpus" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Part 1.iii, Part 3.iii &amp; Part 6.B: Automated 50-Sentence Corpus Verification &amp; Token Statistics</h2>
+          <button id="btn-run-corpus" class="btn-primary">Re-Run Full 50-Sentence Corpus Test</button>
+        </div>
+        <div id="corpus-summary-cards" class="stats-grid"></div>
+        <div class="table-wrap max-h-420 mt-12">
+          <table class="data-table compact">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Limbum Sentence</th>
+                <th>Expected</th>
+                <th>Actual</th>
+                <th>Check</th>
+                <th>Translation / Error Diagnostic</th>
+              </tr>
+            </thead>
+            <tbody id="corpus-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-header">
+          <h2>Part 1.ii: Verified Limbum Lexicon (165 Words — Greetings, Family, Market, Numbers, Food, Transport, School)</h2>
+          <input id="lex-search" type="search" placeholder="Search Limbum, English, French, or domain..." />
+        </div>
+        <div class="table-wrap max-h-420">
+          <table class="data-table compact">
+            <thead>
+              <tr>
+                <th>Limbum (NFC)</th>
+                <th>Token</th>
+                <th>Category</th>
+                <th>Domain</th>
+                <th>Class</th>
+                <th>Num</th>
+                <th>Gloss</th>
+                <th>English</th>
+                <th>Français</th>
+              </tr>
+            </thead>
+            <tbody id="lexicon-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

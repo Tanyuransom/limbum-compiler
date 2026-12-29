@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "limbum-compiler"
+version = "3.0.0"
+description = "CS4110 Final Exam: A Mini-Compiler for Limbum (Wimbum, ISO 639-3: lmp) — Automata, Lexical, LL(1)/SLR(1) Syntactic, Attribute-Grammar Semantic Analysis & Gloss/EN/FR Translation"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Tanyu Ransom Tuwa (ICTU20233584) & CS4110 Limbum Group" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "mypy>=1.10",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+limbum-compiler = "limbum_compiler.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["limbum_compiler*"]
+
+[tool.setuptools.package-data]
+limbum_compiler = [
+  "web/static/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[tool.ruff]
+line-length = 105
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

@@ -1,0 +1,70 @@
+{
+  "language_name": "Limbum (endonym: Nshū Lìmbùm; ethnonym: Wimbum)",
+  "iso_639_3": "lmp",
+  "glottocode": "limb1268",
+  "speakers_and_region": {
+    "estimated_speakers": "130,000 - 160,000 native speakers",
+    "country": "Cameroon",
+    "region": "Northwest Region, Donga-Mantung Division (Nkambe Plateau)",
+    "principal_towns": ["Nkambe (Nkàmbɛ̀)", "Ndu (Ndʉ̀)", "Wat (Wàt)", "Tabenken (Tàbɛ̀nkɛ̀n)", "Kungi", "Binka"],
+    "major_dialects": [
+      "Nlintii (Northern dialect, Nkambe area)",
+      "Nlila (Central dialect, Wat area)",
+      "Nliyə (Southern dialect, Ndu area)"
+    ]
+  },
+  "genealogy": {
+    "phylum": "Niger-Congo",
+    "subfamily": "Atlantic-Congo -> Volta-Congo -> Benue-Congo -> Bantoid -> Southern Bantoid",
+    "branch": "Eastern Grassfields -> Mbam-Nkam -> Nkambe"
+  },
+  "orthography_and_phonology": {
+    "standard": "General Alphabet of Cameroon Languages (GACL, Tadadjeu & Sadembouo 1979) & WILA Orthography",
+    "unicode_normalization": "Unicode NFC",
+    "vowels": ["a", "e", "ɛ", "ə", "i", "o", "ɔ", "u", "ʉ"],
+    "special_gacl_letters": ["ɛ", "ɔ", "ə", "ʉ", "ŋ", "ʔ"],
+    "consonants": ["b", "c", "d", "f", "g", "h", "j", "k", "l", "m", "n", "ŋ", "p", "r", "s", "t", "v", "w", "y", "z", "ʔ"],
+    "tones": [
+      {"name": "High (H)", "diacritic": "acute (´, U+0301)", "examples": ["í", "fɛ́", "kɛ́ɛ́"]},
+      {"name": "Mid (M)", "diacritic": "macron (¯, U+0304)", "examples": ["mū", "yɛ̄", "mbōŋ"]},
+      {"name": "Low (L)", "diacritic": "grave (`, U+0300) or unmarked on high-frequency particles", "examples": ["mɛ̀", "fɔ̀", "bàà"]},
+      {"name": "Falling (HL)", "diacritic": "circumflex (ˆ, U+0302)", "examples": ["tâ", "sàmbâ"]},
+      {"name": "Rising (LH)", "diacritic": "caron (ˇ, U+030C)", "examples": ["rǐn", "ndǔ"]}
+    ],
+    "syllable_template": "(N)(C)(G)V(V)(K) where N in {m,n,ŋ}, C is onset consonant/digraph, G in {w,y}, V is vowel, K in {p,t,k,ʔ,m,n,ŋ,r,h}"
+  },
+  "morphosyntax": {
+    "basic_word_order": "SVO (Subject - SubjectMarker - TAM - Verb - Object - PrepPhrase - TemporalAdverb - ClauseParticle)",
+    "noun_phrase_order": "Strictly Head-Initial Post-Nominal: Noun + (Possessive) + (Adjective [ngáŋ]) + (Numeral) + (Determiner fɔ̀/cɛ́)",
+    "noun_classes_and_number": [
+      {"class_pair": "1 / 2", "prefix": "ŋwɛ̀-, mū-, Ø- / bìì-, bōō-", "domain": "Humans & kinship (e.g. mū/bōō, njiŋwɛ̀/bììnjiŋwɛ̀, ŋwɛ̀tūū/bììtūū)", "sm": "à (SG) / yí (PL)"},
+      {"class_pair": "5 / 6", "prefix": "r- / m-", "domain": "Objects, vehicles, nature, time (e.g. rkār/mkār, rbī/mbī, rǐn/mǐn)", "sm": "à (SG) / yí (PL)"},
+      {"class_pair": "7 / 8", "prefix": "à- / bì-", "domain": "Artifacts & cultural items (e.g. àtɔ̄ʔ/bìtɔ̄ʔ, àsɔ̄/bìsɔ̄, àyɛ̄/bìyɛ̄)", "sm": "à (SG) / yí (PL)"},
+      {"class_pair": "9 / 10", "prefix": "N- / invariant (or m- plural)", "domain": "Buildings, animals, mass & market goods (e.g. ndap, ntàh, mbī, nyàm, mdzə̄, bàà)", "sm": "à (SG/MASS) or yí (when pluralized by numeral >= 2)"}
+    ],
+    "subject_agreement": "Asymmetric agreement: lexical noun subjects require pre-verbal subject marker 'à' (SG) or 'yí' (PL); singular pronouns (mɛ̀, wɛ̀, í) obey Pronoun Anti-Agreement and forbid 'à'/'yí'.",
+    "tense_aspect_mood": {
+      "present_habitual": "Unmarked Ø before verb (e.g. Mɛ̀ zhē bàà.)",
+      "progressive": "Pre-verbal 'cí' (e.g. Mɛ̀ cí zhē bàà.)",
+      "hodiernal_near_past": "Pre-verbal 'bā' (today/recent past)",
+      "general_remote_past": "Pre-verbal 'mū' (yesterday/general past)",
+      "near_definite_future": "Pre-verbal 'bí' (near/certain future)",
+      "general_future": "Pre-verbal 'bē' (general/tomorrow future)"
+    },
+    "negation": {
+      "declarative": "Clause-final particle 'ka' (e.g. Í mū vʉ̄ njinkɔ̀r ka.)",
+      "imperative_prohibitive": "Bipartite frame 'Fa ... ka!' around verb phrase (e.g. Fa zhē nyàm fɔ̀ ka!)"
+    },
+    "questions": {
+      "polar_yes_no": "Clause-final low-tone particle 'à' + '?' (e.g. Wɛ̀ mū yɛ̄ ŋwɛ̀tūū fɔ̀ à?)",
+      "wh_questions": "In-situ Wh-words: 'ndá' (who, subject), 'kɛ́ɛ́' (what, object), 'fɛ́ɛ́' (where), 'sànkɛ́' (when), 'ndǔkɛ́' (why)"
+    },
+    "clause_coordination": "Clauses joined by 'kàà' (and/then), 'àmà' (but), or 'ndǔ' (because)."
+  },
+  "references": [
+    "Fransen, M. (1995). A Grammar of Limbum: A Grassfields Bantu Language Spoken in the North-West Province of Cameroon. PhD Dissertation, Vrije Universiteit Amsterdam.",
+    "Fiore, L. E. (1987). A Phonology of Limbum (Nsungli). SIL Cameroon.",
+    "Becker, L., Driemel, I., & Nformi, J. A. (2019). Focus and verb doubling in Limbum. Journal of African Languages and Linguistics.",
+    "Tadadjeu, M. & Sadembouo, E. (1979). General Alphabet of Cameroon Languages (GACL). PROPELCA, University of Yaoundé."
+  ]
+}

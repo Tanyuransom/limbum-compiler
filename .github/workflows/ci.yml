@@ -1,0 +1,37 @@
+name: CS4110 Limbum Compiler CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-compiler-and-corpus:
+    name: Lint, Typecheck & 50-Sentence Corpus Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install compiler and dev tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Ruff lint check
+        run: ruff check .
+
+      - name: Mypy strict static type verification
+        run: mypy --strict limbum_compiler tests
+
+      - name: Run full pytest suite (Parts 1-6 + Bidirectional Round-Trip)
+        run: pytest -v
+
+      - name: Run whole-corpus accept/reject & token statistics report
+        run: python -m limbum_compiler --corpus

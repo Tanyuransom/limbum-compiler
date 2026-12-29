@@ -1,0 +1,51 @@
+id,limbum,expected_label,category,error_stage,error_code,error_explanation,reference_english,reference_french
+C01,À yɛ̄ɛ̄ njɛ́p!,accept,greeting,,,,Good morning!,Bonjour !
+C02,M̀bɔ̀ɔ̀!,accept,greeting,,,,Welcome!,Bienvenue !
+C03,Njiŋwɛ̀ fɔ̀ à mú nāā bàà.,accept,statement,,,,The woman cooked corn-fufu.,La femme a cuisiné le couscous de maïs.
+C04,Mū fɔ̀ à mú nō mdzə̄ fyɛ́p.,accept,statement,,,,The child drank cold water.,L'enfant a bu de l'eau froide.
+C05,Mɛ̀ cí zhē nkūŋ.,accept,statement_tam,,,,I am eating beans.,Je suis en train de manger des haricots.
+C06,Ŋwɛ̀tūū fɔ̀ à cí tūū bōōŋwàʔ mbe ndapŋwàʔ.,accept,statement_school,,,,The teacher is teaching students at school.,L'enseignant enseigne aux élèves à l'école.
+C07,Nfɔ̄r à mú dù mbe Nkàmbɛ̀ njinkɔ̀r.,accept,statement_transport,,,,Nfor went to Nkambe yesterday.,Nfor est allé à Nkambe hier.
+C08,Ŋwɛ̀nsāā fɔ̀ à bā kōr ŋgwāsāŋ mbe ntàh fɔ̀.,accept,statement_market,,,,The farmer sold maize at the market.,Le cultivateur a vendu du maïs au marché.
+C09,Wèr bí kúú mbe Bàmɛ̄ndà àyàŋsè.,accept,statement_tam,,,,We will arrive in Bamenda tomorrow.,Nous arriverons à Bamenda demain.
+C10,Bōōŋwàʔ fɔ̀ yí cí tāŋ ŋwàʔ cɛ́cɛ́.,accept,statement_school,,,,The students are reading books now.,Les élèves lisent des livres maintenant.
+C11,Tàà yàà à bá ŋwɛ̀tūū.,accept,possessive_copula,,,,My father is a teacher.,Mon père est enseignant.
+C12,Màà yìì à mú yū bāsìkùr fɛ́.,accept,possessive,,,,His/her mother bought a new bicycle.,Sa mère a acheté un nouveau vélo.
+C13,Bììnsɔ̄ yɛ̀r yí bē vʉ̄ àyàŋsè.,accept,possessive,,,,Our friends will come tomorrow.,Nos amis viendront demain.
+C14,Wɔ́ mú yɛ̄ nkfʉ̀ yáp mbe ntɛ̄ fɔ̀.,accept,possessive,,,,They saw their chief in the village.,Ils ont vu leur chef au village.
+C15,Njiŋwɛ̀ fɔ̀ à mú yɛ̄ bōō mbɔ̀ŋ baa fɔ̀ njinkɔ̀r.,accept,numeral_adjective,,,,The woman saw the two good children yesterday.,La femme a vu les deux bons enfants hier.
+C16,Tànyù à mú yū mkār bàŋ tār.,accept,numeral_adjective,,,,Tanyu bought three red cars.,Tanyu a acheté trois voitures rouges.
+C17,Mūŋwàʔ mɔ̀ʔsir à mú rɛ̄ɛ̄ bìtɔ̄ʔ kjɛ̀ɛ̀.,accept,numeral_adjective,,,,One student brought four chairs.,Un élève a apporté quatre chaises.
+C18,Ndap fɔ̀ à bá mbōŋ ngáŋ.,accept,adjective_copula,,,,The house is very big.,La maison est très grande.
+C19,Bììnjiŋwɛ̀ tâ yí mú yū mbī sàmbâ mbe ntàh.,accept,numeral_market,,,,Five women bought seven goats at the market.,Cinq femmes ont acheté sept chèvres au marché.
+C20,Rkār yàà fɛ́ mɔ̀ʔsir fɔ̀ à bá ŋgʉ̄.,accept,numeral_possessive,,,,My one new car is fast.,Ma seule nouvelle voiture est rapide.
+C21,Mɛ̀ kɔ̄ŋ nà zhē bàà lūŋ.,accept,infinitive_adjective,,,,I want to eat hot corn-fufu.,Je veux manger du couscous de maïs chaud.
+C22,Í mú vʉ̄ njinkɔ̀r ka.,accept,negation,,,,He/she did not come yesterday.,Il/elle n'est pas venu(e) hier.
+C23,Shēy à bē yū nyàm bɛbɛp ka.,accept,negation,,,,Shey will not buy bad meat.,Shey n'achètera pas de mauvaise viande.
+C24,Bōō fɔ̀ yí cí līī cɛ́cɛ́ ka.,accept,negation,,,,The children are not sleeping now.,Les enfants ne dorment pas maintenant.
+C25,Fa nō mdzə̄ bɛbɛp fɔ̀ ka!,accept,negation_prohibitive,,,,Do not drink the bad water!,Ne bois pas la mauvaise eau !
+C26,Tāŋ ŋwàʔ yɔ̀ɔ̀ cɛ́!,accept,imperative,,,,Read this book of yours!,Lis ce livre à toi !
+C27,Wɛ̀ mú yɛ̄ ŋwɛ̀tūū fɔ̀ à?,accept,question_polar,,,,Did you see the teacher?,Est-ce que tu as vu l'enseignant ?
+C28,Wɛ̀ mú yū kɛ́ɛ́ mbe ntàh fɔ̀?,accept,question_wh,,,,What did you buy at the market?,Qu'as-tu acheté au marché ?
+C29,Ndá à mú rɛ̄ɛ̄ ntīŋwàʔ ryūm?,accept,question_wh,,,,Who brought ten pens?,Qui a apporté dix stylos ?
+C30,Bììmbàŋ fɔ̀ yí mú dù fɛ́ɛ́?,accept,question_wh,,,,Where did the men go?,Où sont allés les hommes ?
+C31,Màà yàà à mú nāā bàà kàà tàà yàà à mú rɛ̄ɛ̄ nyàm.,accept,conjunction,,,,My mother cooked corn-fufu and my father brought meat.,Ma mère a cuisiné le couscous de maïs et mon père a apporté de la viande.
+C32,Nfɔ̄r à mú dù mbe ntàh fɔ̀ àmà í mú yū nsʉ̄ ka.,accept,conjunction,,,,Nfor went to the market but he/she did not buy fish.,Nfor est allé au marché mais il/elle n'a pas acheté de poisson.
+C33,Mū fɔ̀ à bá nsɛ̄ntī ndǔ màà yìì à mú fā byēzhē.,accept,conjunction,,,,The child is happy because his/her mother gave food.,L'enfant est heureux parce que sa mère a donné de la nourriture.
+C34,Bōōŋwàʔ fɔ̀ yí cí ŋwàʔrì kàà ŋwɛ̀tūū fɔ̀ à cí lāā nshū.,accept,conjunction,,,,The students are writing and the teacher is speaking the language.,Les élèves écrivent et l'enseignant parle la langue.
+C35,Njiŋwɛ̀ @ à mú yū bàà.,reject,error_lexical_char,LEXICAL,LEX-CHAR,Invalid character '@' is outside the Limbum GACL alphabet Σ.,[Invalid: illegal symbol '@'],[Invalide : caractère illégal '@']
+C36,Nfɔ̄r à mú yɛ̄ bkpt fɔ̀.,reject,error_lexical_syllable,LEXICAL,LEX-SYLL,Token 'bkpt' breaks Limbum syllable structure (N)(C)(G)V(V)(K): lacks any vowel nucleus.,[Invalid: vowel-less syllable 'bkpt'],[Invalide : syllabe sans voyelle 'bkpt']
+C37,Mū fɔ̀ à mú dù mbe ndapkt.,reject,error_lexical_syllable,LEXICAL,LEX-SYLL,Token 'ndapkt' breaks Limbum syllable coda rules: 3-consonant stop cluster '-pkt' is illicit in Limbum.,[Invalid: illicit coda cluster 'ndapkt'],[Invalide : coda consonantique illicite 'ndapkt']
+C38,Njiŋwɛɛ fɔ̀ à mú nāā bàà.,reject,error_lexical_spelling,LEXICAL,LEX-UNKN,Spelling error: 'njiŋwɛɛ' is not in the lexicon (missing low tone / extra vowel; closest edit-distance match: 'njiŋwɛ̀').,[Invalid: misspelled 'njiŋwɛɛ' -> 'njiŋwɛ̀'],[Invalide : faute d'orthographe 'njiŋwɛɛ' -> 'njiŋwɛ̀']
+C39,Ŋwɛ̀tūū fɔ̀ à mú yū bāsìkùp.,reject,error_lexical_spelling,LEXICAL,LEX-UNKN,Spelling error: 'bāsìkùp' is unknown in the lexicon (closest edit-distance match: 'bāsìkùr').,[Invalid: misspelled 'bāsìkùp' -> 'bāsìkùr'],[Invalide : faute d'orthographe 'bāsìkùp' -> 'bāsìkùr']
+C40,Mbōŋ ndap fɔ̀ à cī fɔ̄ɔ̄.,reject,error_syntax_word_order,SYNTACTIC,SYN-ERR,Word-order error: adjective 'mbōŋ' placed before head noun 'ndap' (Limbum NPs are strictly head-initial post-nominal: 'ndap mbōŋ fɔ̀').,[Invalid: pre-nominal adjective '*Mbōŋ ndap'],[Invalide : adjectif prénominal '*Mbōŋ ndap']
+C41,Nfɔ̄r à mú bàà zhē.,reject,error_syntax_word_order,SYNTACTIC,SYN-ERR,Word-order error: SOV order ('bàà zhē') instead of Limbum SVO ('zhē bàà').,[Invalid: SOV word order '*bàà zhē'],[Invalide : ordre SOV '*bàà zhē']
+C42,Fɔ̀ mū à mú lī.,reject,error_syntax_word_order,SYNTACTIC,SYN-ERR,Word-order error: definite determiner 'fɔ̀' placed before noun 'mū' instead of NP-final 'mū fɔ̀'.,[Invalid: pre-nominal determiner '*Fɔ̀ mū'],[Invalide : déterminant prénominal '*Fɔ̀ mū']
+C43,Mūŋwàʔ fɔ̀ à mú dù mbe.,reject,error_syntax_incomplete,SYNTACTIC,SYN-ERR,Syntactic error: preposition 'mbe' missing required NP/PRON complement before sentence-final '.'.,[Invalid: dangling preposition 'mbe.'],[Invalide : préposition sans complément 'mbe.']
+C44,Njiŋwɛ̀ fɔ̀ à mú bí nāā bàà.,reject,error_syntax_double_tam,SYNTACTIC,SYN-ERR,Syntactic error: stacked incompatible TAM particles 'mú bí' where at most one pre-verbal TAM slot is licensed.,[Invalid: stacked TAM particles '*mú bí'],[Invalide : double marqueur TAM '*mú bí']
+C45,Mū mbɔ̀ŋ baa fɔ̀ à mú vʉ̄.,reject,error_semantic_noun_class_num,SEMANTIC,SEM-NUM-CLASS,"Noun-class/number agreement error: singular Class 1 noun 'mū' ('child', SG) modified by plural numeral 'baa' ('two', PL); requires Class 2 plural 'bōō'.",[Invalid: '*two child' class 1 vs plural numeral],[Invalide : désaccord classe 1 singulier 'mū' + numéral pluriel 'baa']
+C46,Tàà yàà à mú yū mkār fɛ́ mɔ̀ʔsir.,reject,error_semantic_noun_class_num,SEMANTIC,SEM-NUM-CLASS,"Noun-class/number agreement error: plural Class 6 noun 'mkār' ('cars', PL) modified by singular numeral 'mɔ̀ʔsir' ('one', SG); requires Class 5 singular 'rkār'.",[Invalid: '*one cars' class 6 plural vs singular numeral],[Invalide : désaccord classe 6 pluriel 'mkār' + 'mɔ̀ʔsir']
+C47,Bōō fɔ̀ à mú zhē bàà.,reject,error_semantic_subject_marker,SEMANTIC,SEM-SM-NUM,"Subject-verb/marker agreement error: plural Class 2 subject 'bōō fɔ̀' ('the children', 3PL) paired with singular Class 1 subject marker 'à' instead of plural 'yí'.",[Invalid: 3PL class 2 subject with 3SG marker 'à'],[Invalide : sujet pluriel classe 2 avec marqueur singulier 'à']
+C48,Mɛ̀ à mú dù mbe ntàh fɔ̀.,reject,error_semantic_anti_agreement,SEMANTIC,SEM-SM-ANTI,Pronoun anti-agreement error: 1st-person singular pronoun 'mɛ̀' cannot co-occur with 3rd-person subject marker 'à'.,[Invalid: 1SG pronoun 'mɛ̀' with overt 3SG subject marker 'à'],[Invalide : pronom 1SG 'mɛ̀' suivi du marqueur 'à']
+C49,Nfɔ̄r à mú dù mbe Nkàmbɛ̀ àyàŋsè.,reject,error_semantic_tense,SEMANTIC,SEM-TENSE-ADV,"Tense consistency error: past TAM marker 'mú' (PST2) contradicts future temporal adverb 'àyàŋsè' ('tomorrow', FUT).",[Invalid: '*Nfor went to Nkambe tomorrow'],[Invalide : incohérence temporelle passé 'mú' + 'àyàŋsè' demain]
+C50,Mū fɔ̀ à mú līī bàà.,reject,error_semantic_transitivity,SEMANTIC,SEM-TRANS,"Transitivity selection error: intransitive verb 'līī' ('sleep', INTRANS) cannot take direct object NP 'bàà' ('corn-fufu').",[Invalid: '*The child slept corn-fufu'],[Invalide : verbe intransitif 'līī' avec objet direct 'bàà']
