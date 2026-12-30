@@ -97,6 +97,79 @@ class NFA:
             "transitions": edges,
         }
 
+    def to_svg(self, title: str) -> str:
+        """Render a clean vector state-transition diagram of Thompson's ε-NFA."""
+        n = max(len(self.states), 1)
+        cols = min(n, 7)
+        rows = (n + cols - 1) // cols
+        width = max(580, cols * 108 + 70)
+        height = max(180, rows * 105 + 65)
+
+        coords: dict[int, tuple[int, int]] = {}
+        for idx, st in enumerate(self.states):
+            r = idx // cols
+            c = idx % cols
+            coords[st] = (65 + c * 105, 72 + r * 100)
+
+        grouped: dict[tuple[int, int], list[str]] = {}
+        for (src, sym), targets in sorted(self.transitions.items()):
+            for dst in targets:
+                grouped.setdefault((src, dst), []).append(sym)
+
+        parts: list[str] = [
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" class="automata-svg">',
+            "<defs>",
+            '<marker id="nfa-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">',
+            '<path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>',
+            "</marker>",
+            "</defs>",
+            f'<text x="16" y="22" font-size="12.5" font-weight="700" fill="#0f172a">{title}</text>',
+        ]
+
+        sx, sy = coords[self.start]
+        parts.append(
+            f'<line x1="{sx - 42}" y1="{sy}" x2="{sx - 21}" y2="{sy}" stroke="#0284c7" stroke-width="1.8" marker-end="url(#nfa-arr)"/>'
+        )
+
+        for (src, dst), syms in grouped.items():
+            lbl = ",".join(syms)
+            x1, y1 = coords[src]
+            x2, y2 = coords[dst]
+            if src == dst:
+                parts.append(
+                    f'<path d="M {x1 - 8} {y1 - 18} C {x1 - 22} {y1 - 50}, {x1 + 22} {y1 - 50}, {x1 + 8} {y1 - 18}" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#nfa-arr)"/>'
+                )
+                parts.append(f'<text x="{x1}" y="{y1 - 44}" text-anchor="middle" font-size="10" fill="#334155">{lbl}</text>')
+            else:
+                dx, dy = x2 - x1, y2 - y1
+                dist = max((dx * dx + dy * dy) ** 0.5, 1.0)
+                ux, uy = dx / dist, dy / dist
+                px1, py1 = x1 + ux * 19, y1 + uy * 19
+                px2, py2 = x2 - ux * 21, y2 - uy * 21
+                curve = 13 if src < dst else -18
+                mx, my = (px1 + px2) / 2 - uy * curve, (py1 + py2) / 2 + ux * curve
+                dash = ' stroke-dasharray="3,2"' if lbl == EPSILON else ""
+                col = "#94a3b8" if lbl == EPSILON else "#475569"
+                parts.append(
+                    f'<path d="M {px1:.1f} {py1:.1f} Q {mx:.1f} {my:.1f} {px2:.1f} {py2:.1f}" fill="none" stroke="{col}" stroke-width="1.4"{dash} marker-end="url(#nfa-arr)"/>'
+                )
+                parts.append(
+                    f'<text x="{mx:.1f}" y="{my - 3:.1f}" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">{lbl}</text>'
+                )
+
+        for st in self.states:
+            cx, cy = coords[st]
+            is_acc = st == self.accept
+            fill = "#ecfdf5" if is_acc else "#f8fafc"
+            stroke = "#059669" if is_acc else "#475569"
+            parts.append(f'<circle cx="{cx}" cy="{cy}" r="18" fill="{fill}" stroke="{stroke}" stroke-width="1.7"/>')
+            if is_acc:
+                parts.append(f'<circle cx="{cx}" cy="{cy}" r="14" fill="none" stroke="{stroke}" stroke-width="1.3"/>')
+            parts.append(f'<text x="{cx}" y="{cy + 3.5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">q{st}</text>')
+
+        parts.append("</svg>")
+        return "\n".join(parts)
+
 
 @dataclass
 class DFA:
@@ -504,8 +577,10 @@ def build_exam_automata_showcase() -> dict[str, Any]:
             "name": "1. Limbum Syllable Word Template",
             "regex": "(N)?(C)?(G)?V(V)?(K)?",
             "nfa": syll_nfa.to_dict(),
+            "nfa_svg": syll_nfa.to_svg("Thompson ε-NFA — Limbum Syllable (N)?(C)?(G)?V(V)?(K)?"),
             "dfa_state_count": len(syll_dfa.states),
             "dfa_table": syll_dfa.transition_table(),
+            "dfa_svg": syll_dfa.to_svg("Subset-Construction DFA — Limbum Syllable"),
             "min_dfa_state_count": len(syll_min.states),
             "min_dfa_table": syll_min.transition_table(),
             "min_dfa_svg": syll_min.to_svg("Minimised DFA — Limbum Syllable (N)?(C)?(G)?V(V)?(K)?"),
@@ -516,8 +591,10 @@ def build_exam_automata_showcase() -> dict[str, Any]:
             "name": "2. Numeral Literal (No Leading Zeros)",
             "regex": "(P(Z|P)*)|Z   where P={1..9}, Z={0}",
             "nfa": num_nfa.to_dict(),
+            "nfa_svg": num_nfa.to_svg("Thompson ε-NFA — Numeral Literal (P(Z|P)*)|Z"),
             "dfa_state_count": len(num_dfa.states),
             "dfa_table": num_dfa.transition_table(),
+            "dfa_svg": num_dfa.to_svg("Subset-Construction DFA — Numeral Literal"),
             "min_dfa_state_count": len(num_min.states),
             "min_dfa_table": num_min.transition_table(),
             "min_dfa_svg": num_min.to_svg("Minimised DFA — Numeral Literal (P(Z|P)*)|Z"),
@@ -528,8 +605,10 @@ def build_exam_automata_showcase() -> dict[str, Any]:
             "name": "3. Negation & Question Particles",
             "regex": "ka | fa | à | ndá",
             "nfa": part_nfa.to_dict(),
+            "nfa_svg": part_nfa.to_svg("Thompson ε-NFA — Negation & Question Particles"),
             "dfa_state_count": len(part_dfa.states),
             "dfa_table": part_dfa.transition_table(),
+            "dfa_svg": part_dfa.to_svg("Subset-Construction DFA — Negation & Question Particles"),
             "min_dfa_state_count": len(part_min.states),
             "min_dfa_table": part_min.transition_table(),
             "min_dfa_svg": part_min.to_svg("Minimised DFA — Negation & Question Particles"),
@@ -540,8 +619,10 @@ def build_exam_automata_showcase() -> dict[str, Any]:
             "name": "4. Tense-Aspect-Mood (TAM) Markers",
             "regex": "bā | mú | cí | bí | bē",
             "nfa": tam_nfa.to_dict(),
+            "nfa_svg": tam_nfa.to_svg("Thompson ε-NFA — Pre-Verbal TAM Markers"),
             "dfa_state_count": len(tam_dfa.states),
             "dfa_table": tam_dfa.transition_table(),
+            "dfa_svg": tam_dfa.to_svg("Subset-Construction DFA — Pre-Verbal TAM Markers"),
             "min_dfa_state_count": len(tam_min.states),
             "min_dfa_table": tam_min.transition_table(),
             "min_dfa_svg": tam_min.to_svg("Minimised DFA — Pre-Verbal TAM Markers"),
