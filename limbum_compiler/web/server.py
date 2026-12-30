@@ -21,6 +21,7 @@ MIME_TYPES: dict[str, str] = {
     ".js": "application/javascript; charset=utf-8",
     ".json": "application/json; charset=utf-8",
     ".svg": "image/svg+xml",
+    ".ico": "image/x-icon",
 }
 
 
@@ -67,8 +68,11 @@ def create_http_server(
             if path in ("/", "/index.html"):
                 self._send_static("index.html")
                 return
-            if path in ("/styles.css", "/app.js"):
+            if path in ("/styles.css", "/app.js", "/limbum_app.ico"):
                 self._send_static(path.lstrip("/"))
+                return
+            if path == "/favicon.ico":
+                self._send_static("limbum_app.ico")
                 return
             if path == "/api/health":
                 self._send_json(

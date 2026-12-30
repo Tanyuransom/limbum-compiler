@@ -65,9 +65,15 @@ mypy --strict limbum_compiler tests
 ruff check .
 ```
 
-### 3. Compile Sentences from CLI or Launch Live Visual Compiler Studio
+### 3. Launch as a Standalone Windows Desktop App (or from CLI)
 ```powershell
-# Analyze & translate a Limbum sentence:
+# Double-click the native Windows Desktop App (zero black CMD console window):
+.\Limbum-Compiler-Studio.exe
+
+# Or install Desktop & Windows Start Menu shortcuts ("Limbum Compiler Studio"):
+powershell -ExecutionPolicy Bypass -File .\desktop_app\Install-Desktop-App.ps1
+
+# Analyze & translate a Limbum sentence from CLI:
 python -m limbum_compiler "Njiŋwɛ̀ fɔ̀ à mú yɛ̄ bōō mbɔ̀ŋ baa fɔ̀ njinkɔ̀r."
 
 # Compile an English sentence into GACL Limbum (with LL(1) round-trip verification):
